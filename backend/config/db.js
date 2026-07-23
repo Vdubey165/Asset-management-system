@@ -3,6 +3,9 @@ require('dotenv').config();
 
 // Connection pool - reused across requests instead of opening a new
 // connection every time (important once asset CRUD endpoints are added).
+const fs = require('fs');
+const path = require('path');
+
 const pool = mysql.createPool({
     host: process.env.DB_HOST,
     port: process.env.DB_PORT || 3306,
@@ -11,7 +14,14 @@ const pool = mysql.createPool({
     database: process.env.DB_NAME,
     waitForConnections: true,
     connectionLimit: 10,
-    queueLimit: 0
+    queueLimit: 0,
+    connectTimeout: 10000,
+    ssl: process.env.DB_SSL === 'true'
+        ? {
+            ca: fs.readFileSync(path.join(__dirname, '..', process.env.DB_SSL_CA_PATH)),
+            rejectUnauthorized: true
+          }
+        : undefined
 });
 
 // Quick sanity check on boot so a bad .env fails loudly instead of
