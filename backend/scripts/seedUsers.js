@@ -18,21 +18,21 @@ const seedUsers = [
     {
         fullName: 'System Admin',
         username: 'admin',
-        email: 'admin@company.com',
+        email: 'vdubey1653+admin@gmail.com',
         password: process.env.SEED_ADMIN_PASSWORD || 'ChangeMe_Admin1',
         role: 'Admin'
     },
     {
         fullName: 'Asset Manager One',
         username: 'assetmgr',
-        email: 'assetmgr@company.com',
+        email: 'kunalkatyal30@gmail.com',
         password: process.env.SEED_MANAGER_PASSWORD || 'ChangeMe_Manager1',
         role: 'Asset Manager'
     },
     {
         fullName: 'Employee One',
         username: 'employee1',
-        email: 'employee1@company.com',
+        email: 'vdubey1653+employee@gmail.com',
         password: process.env.SEED_EMPLOYEE_PASSWORD || 'ChangeMe_Employee1',
         role: 'Employee'
     }
