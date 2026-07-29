@@ -18,7 +18,7 @@ const seedUsers = [
     {
         fullName: 'System Admin',
         username: 'admin',
-        email: 'vdubey1653+admin@gmail.com',
+        email: 'vdubey1653@gmail.com',
         password: process.env.SEED_ADMIN_PASSWORD || 'ChangeMe_Admin1',
         role: 'Admin'
     },
@@ -32,7 +32,7 @@ const seedUsers = [
     {
         fullName: 'Employee One',
         username: 'employee1',
-        email: 'vdubey1653+employee@gmail.com',
+        email: 'ssiddharth0812@gmail.com',
         password: process.env.SEED_EMPLOYEE_PASSWORD || 'ChangeMe_Employee1',
         role: 'Employee'
     }
