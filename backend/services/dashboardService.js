@@ -1,5 +1,8 @@
 const userRepository = require('../repositories/userRepository');
 const loginLogRepository = require('../repositories/loginLogRepository');
+const assetRepository = require('../repositories/assetRepository');
+const maintenanceRepository = require('../repositories/maintenanceRepository');
+const requestRepository = require('../repositories/requestRepository');
 
 async function getAdminOverview() {
   const [users, recentLogs] = await Promise.all([
@@ -10,18 +13,32 @@ async function getAdminOverview() {
 }
 
 async function getAssetManagerOverview() {
-  // Placeholder until the Assets table exists - keeps the same
-  // shape services/controllers already expect, so wiring it up
-  // later is a one-line change here, not a new endpoint.
+  const [allAssets, openMaintenance, pendingRequests] = await Promise.all([
+    assetRepository.findAll(),
+    maintenanceRepository.findAll({ status: 'Open' }),
+    requestRepository.findAll({ status: 'Pending' })
+  ]);
+
+  const statusCounts = allAssets.reduce((acc, asset) => {
+    acc[asset.Status] = (acc[asset.Status] || 0) + 1;
+    return acc;
+  }, {});
+
   return {
-    message: 'Asset Manager dashboard - asset data will populate once the Assets module is built.'
+    totalAssets: allAssets.length,
+    statusCounts,
+    openMaintenance,
+    pendingRequests
   };
 }
 
-async function getEmployeeOverview() {
-  return {
-    message: 'Employee dashboard - your assigned assets will appear here once the Assets module is built.'
-  };
+async function getEmployeeOverview(userId) {
+  const [myAssets, myMaintenance, myRequests] = await Promise.all([
+    assetRepository.findAssignedToUser(userId),
+    maintenanceRepository.findByReporter(userId),
+    requestRepository.findByRequester(userId)
+  ]);
+  return { myAssets, myMaintenance, myRequests };
 }
 
 module.exports = { getAdminOverview, getAssetManagerOverview, getEmployeeOverview };

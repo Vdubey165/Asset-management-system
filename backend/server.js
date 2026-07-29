@@ -1,10 +1,21 @@
 const express = require('express');
 const cors = require('cors');
 const session = require('express-session');
+const MySQLStore = require('express-mysql-session')(session);
+const rateLimit = require('express-rate-limit');
 require('dotenv').config();
 
+const pool = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
+const userRoutes = require('./routes/userRoutes');
+const catalogRoutes = require('./routes/catalogRoutes');
+const assetRoutes = require('./routes/assetRoutes');
+const assignmentRoutes = require('./routes/assignmentRoutes');
+const maintenanceRoutes = require('./routes/maintenanceRoutes');
+const requestRoutes = require('./routes/requestRoutes');
+const attachmentRoutes = require('./routes/attachmentRoutes');
+const auditLogRoutes = require('./routes/auditLogRoutes');
 
 const app = express();
 const isProd = process.env.NODE_ENV === 'production';
@@ -36,8 +47,19 @@ app.use(cors({
 }));
 
 // ---- Session config ----
+// A plain express-session with no `store` keeps sessions in process
+// memory - fine for one instance, but everyone gets logged out on every
+// restart/deploy, and it silently breaks the moment you run more than
+// one server instance (each has its own memory, so a request handled by
+// instance B won't see a session created on instance A). Backing it with
+// the same MySQL database removes both problems without adding new
+// infrastructure (e.g. Redis) - it auto-creates a `sessions` table on
+// first boot.
+const sessionStore = new MySQLStore({}, pool);
+
 app.use(session({
     secret: process.env.SESSION_SECRET || 'dev_secret_change_me',
+    store: sessionStore,
     resave: false,
     saveUninitialized: false,
     cookie: {
@@ -52,9 +74,30 @@ app.use(session({
     }
 }));
 
+// Login is the one endpoint an attacker can hammer without a session -
+// cap it separately from general API traffic. 10 attempts / 15 min per
+// IP is generous for a real user (a few typos) but blunts brute force.
+const loginLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 10,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { success: false, message: 'Too many login attempts. Please try again in a few minutes.' }
+});
+app.use('/api/auth/login', loginLimiter);
+app.use('/api/auth/forgot-password', loginLimiter);
+
 // ---- Routes ----
 app.use('/api/auth', authRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/catalog', catalogRoutes);
+app.use('/api/assets', assetRoutes);
+app.use('/api/assignments', assignmentRoutes);
+app.use('/api/maintenance', maintenanceRoutes);
+app.use('/api/requests', requestRoutes);
+app.use('/api/attachments', attachmentRoutes);
+app.use('/api/audit-logs', auditLogRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {

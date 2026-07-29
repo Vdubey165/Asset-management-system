@@ -83,3 +83,46 @@ export const IconShieldUser = (p) => (
     <path d="M9 15c.6-1.2 1.7-1.8 3-1.8s2.4.6 3 1.8" />
   </svg>
 );
+
+export const IconPlus = (p) => (
+  <svg {...base} {...p}>
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+);
+
+export const IconEdit = (p) => (
+  <svg {...base} {...p}>
+    <path d="M4 20h4L19.5 8.5a2 2 0 0 0-4-4L4 16v4Z" />
+    <path d="M14 6l4 4" />
+  </svg>
+);
+
+export const IconTrash = (p) => (
+  <svg {...base} {...p}>
+    <path d="M5 7h14M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2m-8 0 .6 12.2A1.5 1.5 0 0 0 9.1 20.5h5.8a1.5 1.5 0 0 0 1.5-1.3L17 7" />
+  </svg>
+);
+
+export const IconX = (p) => (
+  <svg {...base} {...p}>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </svg>
+);
+
+export const IconChevronDown = (p) => (
+  <svg {...base} {...p}>
+    <path d="m6 9 6 6 6-6" />
+  </svg>
+);
+
+export const IconWrench = (p) => (
+  <svg {...base} {...p}>
+    <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2-2 2.6-2.6Z" />
+  </svg>
+);
+
+export const IconListChecks = (p) => (
+  <svg {...base} {...p}>
+    <path d="M4 6h1M4 12h1M4 18h1M9 6h11M9 12h11M9 18h11" />
+  </svg>
+);

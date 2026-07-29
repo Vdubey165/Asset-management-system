@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { IconMark, IconAlert } from '../components/icons';
 import '../styles/login.css';
@@ -84,6 +84,11 @@ export default function Login() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
+            <div style={{ textAlign: 'right', marginTop: 'var(--sp-2)' }}>
+              <Link to="/forgot-password" style={{ fontSize: 'var(--fs-sm)', color: 'var(--navy-600)' }}>
+                Forgot password?
+              </Link>
+            </div>
           </div>
 
           <button className="btn-primary" type="submit" disabled={submitting}>

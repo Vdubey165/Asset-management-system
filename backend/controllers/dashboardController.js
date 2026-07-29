@@ -29,7 +29,7 @@ async function getAssetManagerDashboard(req, res, next) {
 
 async function getEmployeeDashboard(req, res, next) {
   try {
-    const data = await dashboardService.getEmployeeOverview();
+    const data = await dashboardService.getEmployeeOverview(req.session.user.id);
     return res.status(200).json({ success: true, ...data });
   } catch (err) {
     next(err);

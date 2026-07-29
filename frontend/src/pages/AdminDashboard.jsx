@@ -1,25 +1,30 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import Sidebar from '../components/Sidebar';
 import Topbar from '../components/Topbar';
 import { StatCard } from '../components/StatCard';
-import { dashboardApi } from '../api/client';
+import { dashboardApi, assetApi } from '../api/client';
 import '../styles/dashboard.css';
 
 export default function AdminDashboard() {
   const [data, setData] = useState(null);
+  const [assets, setAssets] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    dashboardApi
-      .admin()
-      .then(setData)
+    Promise.all([dashboardApi.admin(), assetApi.list()])
+      .then(([dashData, assetRes]) => {
+        setData(dashData);
+        setAssets(assetRes.data);
+      })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
   }, []);
 
   const activeCount = data?.users?.filter((u) => u.Status === 'Active').length ?? 0;
   const failedRecent = data?.recentLogs?.filter((l) => l.LoginStatus === 'Failure').length ?? 0;
+  const assignedCount = assets?.filter((a) => a.Status === 'Assigned').length ?? 0;
 
   return (
     <div className="app-shell">
@@ -37,13 +42,15 @@ export default function AdminDashboard() {
             <StatCard label="Total users" value={loading ? '—' : data.users.length} note="All roles" />
             <StatCard label="Active accounts" value={loading ? '—' : activeCount} accent="green" />
             <StatCard label="Failed logins" value={loading ? '—' : failedRecent} note="Last 20 attempts" accent="red" />
-            <StatCard label="Assets tracked" value="0" note="Ships in Task 2" accent="amber" />
+            <StatCard label="Assets tracked" value={loading ? '—' : assets.length} note={loading ? '' : `${assignedCount} assigned`} accent="amber" />
           </div>
 
           <div className="panel">
             <div className="panel-head">
               <span className="panel-title">Users</span>
-              <span className="panel-meta">{data?.users?.length ?? 0} total</span>
+              <Link to="/admin/users" className="panel-meta" style={{ color: 'var(--navy-600)', fontWeight: 500 }}>
+                View all →
+              </Link>
             </div>
             <table className="data-table">
               <thead>
@@ -52,14 +59,13 @@ export default function AdminDashboard() {
                   <th>Username</th>
                   <th>Role</th>
                   <th>Status</th>
-                  <th>Created</th>
                 </tr>
               </thead>
               <tbody>
                 {loading && (
-                  <tr><td colSpan={5}>Loading users&hellip;</td></tr>
+                  <tr><td colSpan={4}>Loading users&hellip;</td></tr>
                 )}
-                {!loading && data?.users?.map((u) => (
+                {!loading && data.users.slice(0, 5).map((u) => (
                   <tr key={u.UserID}>
                     <td>{u.FullName}</td>
                     <td className="mono">{u.Username}</td>
@@ -67,7 +73,6 @@ export default function AdminDashboard() {
                     <td>
                       <span className={`status-dot ${u.Status === 'Active' ? 'success' : 'fail'}`}>{u.Status}</span>
                     </td>
-                    <td>{new Date(u.CreatedDate).toLocaleDateString()}</td>
                   </tr>
                 ))}
               </tbody>
@@ -77,7 +82,9 @@ export default function AdminDashboard() {
           <div className="panel">
             <div className="panel-head">
               <span className="panel-title">Recent login activity</span>
-              <span className="panel-meta">Last 20 attempts</span>
+              <Link to="/admin/activity" className="panel-meta" style={{ color: 'var(--navy-600)', fontWeight: 500 }}>
+                View all →
+              </Link>
             </div>
             <table className="data-table">
               <thead>
@@ -92,7 +99,7 @@ export default function AdminDashboard() {
                 {loading && (
                   <tr><td colSpan={4}>Loading activity&hellip;</td></tr>
                 )}
-                {!loading && data?.recentLogs?.map((log) => (
+                {!loading && data.recentLogs.slice(0, 5).map((log) => (
                   <tr key={log.LogID}>
                     <td className="mono">{log.Username}</td>
                     <td>{new Date(log.LoginTime).toLocaleString()}</td>

@@ -1,7 +1,11 @@
 const express = require('express');
-const { body, validationResult } = require('express-validator');
+const { body } = require('express-validator');
 const router = express.Router();
-const { login, logout, getCurrentUser } = require('../controllers/authController');
+const validate = require('../middleware/validate');
+const { isAuthenticated } = require('../middleware/auth');
+const {
+    login, logout, getCurrentUser, changePassword, forgotPassword, resetPassword
+} = require('../controllers/authController');
 
 // Validation rules for login input
 const loginValidation = [
@@ -9,16 +13,26 @@ const loginValidation = [
     body('password').notEmpty().withMessage('Password is required')
 ];
 
-function validate(req, res, next) {
-    const errors = validationResult(req);
-    if (!errors.isEmpty()) {
-        return res.status(400).json({ success: false, errors: errors.array() });
-    }
-    next();
-}
+const changePasswordValidation = [
+    body('currentPassword').notEmpty().withMessage('Current password is required'),
+    body('newPassword').isLength({ min: 8 }).withMessage('New password must be at least 8 characters')
+];
+
+const forgotPasswordValidation = [
+    body('email').trim().isEmail().withMessage('A valid email is required')
+];
+
+const resetPasswordValidation = [
+    body('token').notEmpty().withMessage('Reset token is required'),
+    body('newPassword').isLength({ min: 8 }).withMessage('New password must be at least 8 characters')
+];
 
 router.post('/login', loginValidation, validate, login);
 router.post('/logout', logout);
 router.get('/me', getCurrentUser);
+
+router.put('/change-password', isAuthenticated, changePasswordValidation, validate, changePassword);
+router.post('/forgot-password', forgotPasswordValidation, validate, forgotPassword);
+router.post('/reset-password', resetPasswordValidation, validate, resetPassword);
 
 module.exports = router;

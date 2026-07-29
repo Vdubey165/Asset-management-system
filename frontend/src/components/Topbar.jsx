@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { IconLogout } from './icons';
+import ChangePasswordModal from './ChangePasswordModal';
 
 const ROLE_CLASS = {
   Admin: 'admin',
@@ -20,6 +22,7 @@ function initials(name = '') {
 export default function Topbar({ title }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const [changePwOpen, setChangePwOpen] = useState(false);
 
   async function handleLogout() {
     await logout();
@@ -36,11 +39,15 @@ export default function Topbar({ title }) {
           <span className="user-name">{user?.fullName}</span>
           <span className="user-username">@{user?.username}</span>
         </div>
+        <button className="btn-ghost" onClick={() => setChangePwOpen(true)}>
+          Change password
+        </button>
         <button className="btn-ghost" onClick={handleLogout}>
           <IconLogout />
           Sign out
         </button>
       </div>
+      {changePwOpen && <ChangePasswordModal onClose={() => setChangePwOpen(false)} />}
     </header>
   );
 }

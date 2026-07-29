@@ -2,10 +2,29 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import Login from './pages/Login';
+import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
 import AdminDashboard from './pages/AdminDashboard';
+import AdminUsers from './pages/AdminUsers';
+import AdminActivity from './pages/AdminActivity';
 import AssetManagerDashboard from './pages/AssetManagerDashboard';
 import EmployeeDashboard from './pages/EmployeeDashboard';
+import AssetInventory from './pages/AssetInventory';
+import CatalogSetup from './pages/CatalogSetup';
+import MaintenanceTickets from './pages/MaintenanceTickets';
+import AssetRequests from './pages/AssetRequests';
+import AuditLogViewer from './pages/AuditLogViewer';
 import NotFound from './pages/NotFound';
+
+// Small helper so each role's routes stay declarative instead of
+// repeating the same ProtectedRoute wrapper by hand for every path.
+function guarded(roles, element) {
+  return <ProtectedRoute allowedRoles={roles}>{element}</ProtectedRoute>;
+}
+
+const ADMIN = ['Admin'];
+const MANAGERS = ['Admin', 'Asset Manager'];
+const ANY = ['Admin', 'Asset Manager', 'Employee'];
 
 export default function App() {
   return (
@@ -14,31 +33,30 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
 
-          <Route
-            path="/admin/*"
-            element={
-              <ProtectedRoute allowedRoles={['Admin']}>
-                <AdminDashboard />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/asset-manager/*"
-            element={
-              <ProtectedRoute allowedRoles={['Admin', 'Asset Manager']}>
-                <AssetManagerDashboard />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/employee/*"
-            element={
-              <ProtectedRoute allowedRoles={['Admin', 'Asset Manager', 'Employee']}>
-                <EmployeeDashboard />
-              </ProtectedRoute>
-            }
-          />
+          {/* Admin */}
+          <Route path="/admin" element={guarded(ADMIN, <AdminDashboard />)} />
+          <Route path="/admin/users" element={guarded(ADMIN, <AdminUsers />)} />
+          <Route path="/admin/activity" element={guarded(ADMIN, <AdminActivity />)} />
+          <Route path="/admin/assets" element={guarded(ADMIN, <AssetInventory />)} />
+          <Route path="/admin/catalog" element={guarded(ADMIN, <CatalogSetup />)} />
+          <Route path="/admin/maintenance" element={guarded(ADMIN, <MaintenanceTickets />)} />
+          <Route path="/admin/requests" element={guarded(ADMIN, <AssetRequests />)} />
+          <Route path="/admin/audit-log" element={guarded(ADMIN, <AuditLogViewer />)} />
+
+          {/* Asset Manager */}
+          <Route path="/asset-manager" element={guarded(MANAGERS, <AssetManagerDashboard />)} />
+          <Route path="/asset-manager/assets" element={guarded(MANAGERS, <AssetInventory />)} />
+          <Route path="/asset-manager/maintenance" element={guarded(MANAGERS, <MaintenanceTickets />)} />
+          <Route path="/asset-manager/requests" element={guarded(MANAGERS, <AssetRequests />)} />
+
+          {/* Employee */}
+          <Route path="/employee" element={guarded(ANY, <EmployeeDashboard />)} />
+          <Route path="/employee/assets" element={guarded(ANY, <EmployeeDashboard />)} />
+          <Route path="/employee/maintenance" element={guarded(ANY, <MaintenanceTickets />)} />
+          <Route path="/employee/requests" element={guarded(ANY, <AssetRequests />)} />
 
           <Route path="*" element={<NotFound />} />
         </Routes>
