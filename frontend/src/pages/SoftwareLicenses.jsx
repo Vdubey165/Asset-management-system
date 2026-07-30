@@ -1,9 +1,9 @@
 import { useEffect, useState, useCallback } from 'react';
-import { useAuth } from '../../../frontend-latest/src/context/AuthContext';
-import Sidebar from '../../../frontend-latest/src/components/Sidebar';
-import Topbar from '../../../frontend-latest/src/components/Topbar';
-import Modal from '../../../frontend-latest/src/components/Modal';
-import { EmptyState } from '../../../frontend-latest/src/components/StatCard';
+import { useAuth } from '../context/AuthContext';
+import Sidebar from '../components/Sidebar';
+import Topbar from '../components/Topbar';
+import Modal from '../components/Modal';
+import { EmptyState } from '../components/StatCard';
 import { IconPlus, IconKey, IconEdit, IconTrash, IconUsers } from '../components/icons';
 import { licenseApi, catalogApi, userApi } from '../api/client';
 import '../styles/dashboard.css';

@@ -1,21 +1,21 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { AuthProvider } from '../../frontend-latest/src/context/AuthContext';
-import ProtectedRoute from '../../frontend-latest/src/components/ProtectedRoute';
-import Login from '../../frontend-latest/src/pages/Login';
-import ForgotPassword from '../../frontend-latest/src/pages/ForgotPassword';
-import ResetPassword from '../../frontend-latest/src/pages/ResetPassword';
-import AdminDashboard from '../../frontend-latest/src/pages/AdminDashboard';
-import AdminUsers from '../../frontend-latest/src/pages/AdminUsers';
-import AdminActivity from '../../frontend-latest/src/pages/AdminActivity';
-import AssetManagerDashboard from '../../frontend-latest/src/pages/AssetManagerDashboard';
-import EmployeeDashboard from '../../frontend-latest/src/pages/EmployeeDashboard';
+import { AuthProvider } from './context/AuthContext';
+import ProtectedRoute from './components/ProtectedRoute';
+import Login from './pages/Login';
+import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
+import AdminDashboard from './pages/AdminDashboard';
+import AdminUsers from './pages/AdminUsers';
+import AdminActivity from './pages/AdminActivity';
+import AssetManagerDashboard from './pages/AssetManagerDashboard';
+import EmployeeDashboard from './pages/EmployeeDashboard';
 import AssetInventory from './pages/AssetInventory';
 import SoftwareLicenses from './pages/SoftwareLicenses';
-import CatalogSetup from '../../frontend-latest/src/pages/CatalogSetup';
-import MaintenanceTickets from '../../frontend-latest/src/pages/MaintenanceTickets';
-import AssetRequests from '../../frontend-latest/src/pages/AssetRequests';
-import AuditLogViewer from '../../frontend-latest/src/pages/AuditLogViewer';
-import NotFound from '../../frontend-latest/src/pages/NotFound';
+import CatalogSetup from './pages/CatalogSetup';
+import MaintenanceTickets from './pages/MaintenanceTickets';
+import AssetRequests from './pages/AssetRequests';
+import AuditLogViewer from './pages/AuditLogViewer';
+import NotFound from './pages/NotFound';
 
 // Small helper so each role's routes stay declarative instead of
 // repeating the same ProtectedRoute wrapper by hand for every path.

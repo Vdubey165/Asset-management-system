@@ -1,15 +1,15 @@
 import { useEffect, useState, useCallback } from 'react';
-import { useAuth } from '../../../frontend-latest/src/context/AuthContext';
+import { useEffect, useState, useCallback } from 'react';
+import { useAuth } from '../context/AuthContext';
 import Sidebar from '../components/Sidebar';
-import Topbar from '../../../frontend-latest/src/components/Topbar';
-import Modal from '../../../frontend-latest/src/components/Modal';
-import { EmptyState } from '../../../frontend-latest/src/components/StatCard';
+import Topbar from '../components/Topbar';
+import Modal from '../components/Modal';
+import { EmptyState } from '../components/StatCard';
 import AttachmentsPanel from '../components/AttachmentsPanel';
 import { IconPlus, IconMonitor, IconEdit, IconTrash, IconUsers } from '../components/icons';
 import { assetApi, catalogApi, assignmentApi, userApi } from '../api/client';
 import '../styles/dashboard.css';
 import '../styles/login.css';
-
 const STATUS_CLASS = {
   'In Stock': 'instock', 'Assigned': 'assigned', 'In Repair': 'repair',
   'Reserved': 'reserved', 'Retired': 'retired', 'Lost': 'lost', 'Disposed': 'disposed'
