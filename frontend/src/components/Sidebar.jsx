@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { IconMark, IconGrid, IconUsers, IconClock, IconFolder, IconMonitor, IconWrench, IconInbox, IconListChecks, IconKey } from '../../../frontend/src/components/icons';
+import { IconMark, IconGrid, IconUsers, IconClock, IconFolder, IconMonitor, IconWrench, IconInbox, IconListChecks, IconKey } from './icons';
 
 const NAV_BY_ROLE = {
   Admin: [

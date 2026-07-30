@@ -1,4 +1,4 @@
-const pool = require('../config/db');
+const pool = require('../../backend-latest/config/db');
 
 const SELECT_FIELDS = `
   l.LicenseID, l.ProductName, l.VendorID, v.Name AS VendorName,

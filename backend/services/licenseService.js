@@ -1,6 +1,6 @@
 const licenseRepository = require('../repositories/licenseRepository');
-const { runWithUserContext } = require('../utils/dbContext');
-const AppError = require('../utils/AppError');
+const { runWithUserContext } = require('../../backend-latest/utils/dbContext');
+const AppError = require('../../backend-latest/utils/AppError');
 
 async function listLicenses() {
   return licenseRepository.findAll();
