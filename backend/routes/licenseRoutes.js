@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
-const { isAuthenticated, authorizeRoles } = require('../../backend-latest/middleware/auth');
-const ctrl = require('../../backend-latest/controllers/licenseController');
+const { isAuthenticated, authorizeRoles } = require('../middleware/auth');
+const ctrl = require('../controllers/licenseController');
 
 // IMPORTANT: /mine before /:id, same reasoning as assetRoutes - otherwise
 // Express matches "mine" as the :id param and this route never gets hit.
