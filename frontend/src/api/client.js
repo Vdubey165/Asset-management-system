@@ -101,3 +101,20 @@ export const auditLogApi = {
     return request(`/audit-logs${qs ? `?${qs}` : ''}`);
   }
 };
+
+export const licenseApi = {
+  list: () => request('/licenses'),
+  mine: () => request('/licenses/mine'),
+  getById: (id) => request(`/licenses/${id}`),
+  create: (data) => request('/licenses', { method: 'POST', body: JSON.stringify(data) }),
+  update: (id, data) => request(`/licenses/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  remove: (id) => request(`/licenses/${id}`, { method: 'DELETE' }),
+  assignSeat: (id, userId) => request(`/licenses/${id}/assign`, { method: 'POST', body: JSON.stringify({ userId }) }),
+  revokeSeat: (id, assignmentId) => request(`/licenses/${id}/revoke/${assignmentId}`, { method: 'PUT' })
+};
+
+export const attachmentApi = {
+  listForEntity: (entityType, entityId) => request(`/attachments/${entityType}/${entityId}`),
+  add: (data) => request('/attachments', { method: 'POST', body: JSON.stringify(data) }),
+  remove: (id) => request(`/attachments/${id}`, { method: 'DELETE' })
+};

@@ -126,3 +126,16 @@ export const IconListChecks = (p) => (
     <path d="M4 6h1M4 12h1M4 18h1M9 6h11M9 12h11M9 18h11" />
   </svg>
 );
+
+export const IconKey = (p) => (
+  <svg {...base} {...p}>
+    <circle cx="8" cy="15" r="4" />
+    <path d="m10.5 12.5 8-8M16 5l2 2M13 8l2 2" />
+  </svg>
+);
+
+export const IconPaperclip = (p) => (
+  <svg {...base} {...p}>
+    <path d="M8 12.5V7a4 4 0 0 1 8 0v9.5a2.5 2.5 0 0 1-5 0V8" />
+  </svg>
+);

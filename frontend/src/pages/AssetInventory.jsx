@@ -1,9 +1,10 @@
 import { useEffect, useState, useCallback } from 'react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../../../frontend-latest/src/context/AuthContext';
 import Sidebar from '../components/Sidebar';
-import Topbar from '../components/Topbar';
-import Modal from '../components/Modal';
-import { EmptyState } from '../components/StatCard';
+import Topbar from '../../../frontend-latest/src/components/Topbar';
+import Modal from '../../../frontend-latest/src/components/Modal';
+import { EmptyState } from '../../../frontend-latest/src/components/StatCard';
+import AttachmentsPanel from '../components/AttachmentsPanel';
 import { IconPlus, IconMonitor, IconEdit, IconTrash, IconUsers } from '../components/icons';
 import { assetApi, catalogApi, assignmentApi, userApi } from '../api/client';
 import '../styles/dashboard.css';
@@ -201,6 +202,8 @@ export default function AssetInventory() {
 }
 
 function AssetFormModal({ asset, catalog, onClose, onSaved }) {
+  const { user } = useAuth();
+  const role = user?.role;
   const isEdit = Boolean(asset.AssetID);
   const [form, setForm] = useState({
     assetTag: asset.AssetTag || '',
@@ -332,6 +335,15 @@ function AssetFormModal({ asset, catalog, onClose, onSaved }) {
           <textarea className="field-textarea" value={form.notes} onChange={(e) => set('notes', e.target.value)} />
         </div>
       </form>
+
+      {isEdit && (
+        <AttachmentsPanel
+          entityType="Asset"
+          entityId={asset.AssetID}
+          canAdd={role === 'Admin' || role === 'Asset Manager'}
+          canDelete={role === 'Admin'}
+        />
+      )}
 
       <div className="modal-foot" style={{ padding: 0, border: 'none', marginTop: 'var(--sp-4)' }}>
         <button type="button" className="btn-ghost" onClick={onClose}>Cancel</button>

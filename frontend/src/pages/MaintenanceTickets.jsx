@@ -4,6 +4,7 @@ import Sidebar from '../components/Sidebar';
 import Topbar from '../components/Topbar';
 import Modal from '../components/Modal';
 import { EmptyState } from '../components/StatCard';
+import AttachmentsPanel from '../components/AttachmentsPanel';
 import { IconPlus, IconWrench } from '../components/icons';
 import { maintenanceApi, assetApi, assignmentApi, userApi, catalogApi } from '../api/client';
 import '../styles/dashboard.css';
@@ -207,6 +208,8 @@ function ReportIssueModal({ managerView, onClose, onSaved }) {
 }
 
 function ManageTicketModal({ ticket, onClose, onSaved }) {
+  const { user } = useAuth();
+  const role = user?.role;
   const [vendors, setVendors] = useState([]);
   const [employees, setEmployees] = useState([]);
   const [form, setForm] = useState({
@@ -276,6 +279,14 @@ function ManageTicketModal({ ticket, onClose, onSaved }) {
           <textarea className="field-textarea" value={form.Notes} onChange={(e) => setForm((f) => ({ ...f, Notes: e.target.value }))} />
         </div>
       </form>
+
+      <AttachmentsPanel
+        entityType="MaintenanceRecord"
+        entityId={ticket.MaintenanceID}
+        canAdd={role === 'Admin' || role === 'Asset Manager'}
+        canDelete={role === 'Admin'}
+      />
+
       <div className="modal-foot" style={{ padding: 0, border: 'none', marginTop: 'var(--sp-4)' }}>
         <button type="button" className="btn-ghost" onClick={onClose}>Cancel</button>
         <button type="submit" form="manage-ticket-form" className="btn-solid" disabled={saving}>
